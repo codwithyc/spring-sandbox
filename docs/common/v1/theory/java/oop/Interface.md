@@ -43,6 +43,22 @@ public class MemoryMemberRepository implements MemberRepository {  // 구현
 
 ## 3. 내부 동작 (How it works)
 
+### `implements` — «서식을 따른다»
+`implements` 는 «이 클래스는 저 인터페이스가 정한 메서드를 전부 만들어 두겠다» 는 선언입니다.
+병원에 비유하면, 인터페이스(`PatientRepository`)는 병원이 정한 **환자 기록부 서식**이고, `implements` 는 종이 기록부 표지에 «이 기록부는 그 서식을 따릅니다» 라고 적는 것입니다.
+
+```java
+public class MemoryPatientRepository implements PatientRepository { ... }
+```
+
+1. **컴파일러가 서식을 검사합니다.** 서식의 칸(`save`, `count`)을 하나라도 안 만들면 `must implement abstract method` 컴파일 에러가 납니다. 빨간 줄이 사라지면 서식을 다 따른 것입니다.
+2. **서식 타입 자리에 넣을 수 있습니다.** `PatientRepository repo = new MemoryPatientRepository();`
+3. 구현한 메서드에는 `@Override` 를 붙여 «서식의 칸을 채웠다» 를 컴파일러에게 확인받습니다. → `Override.md`
+
+자바 표준 라이브러리도 같은 구조입니다. `List`(서식) ← `ArrayList`(구현). 그래서 `List<String> names = new ArrayList<>();` 처럼 씁니다.
+
+### 동적 바인딩
+
 ```java
 MemberRepository repo = new MemoryMemberRepository();
 repo.save(member);
@@ -100,3 +116,4 @@ private final MemoryMemberRepository repo;
 
 ## 12. 변경 이력
 - 2026-11-05 / 최초 작성 / Study #37
+- 2026-11-06 / `implements` «서식» 설명 추가 / Study #37
