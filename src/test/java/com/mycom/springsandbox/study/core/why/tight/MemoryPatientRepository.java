@@ -24,11 +24,12 @@ public class MemoryPatientRepository implements PatientRepository{
     @Override
     public void save(String name) {
         // TODO 서식의 «저장» 칸 → 받은 name 을 공간에 넣기 (add)
+        names.add(name);
     }
 
     @Override
     public int count() {
         // TODO 서식의 «환자 수» 칸 → 공간에 담긴 개수 돌려주기 (size)
-        return 0;
+        return names.size();
     }
 }
