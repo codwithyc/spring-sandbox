@@ -53,6 +53,43 @@ MemberRepository repo = new MemoryMemberRepository();
 
 더 이상 어떤 변수도 가리키지 않는 객체는 GC(가비지 컬렉터)가 나중에 정리합니다.
 
+### 클래스 로딩과 `new` 는 다릅니다
+- **클래스 로딩**: JVM 이 `.class` 를 처음 필요할 때 **한 번** 메모리에 올림 (자동) → `java/jvm/Jvm.md`
+- **`new`**: 올라온 클래스 정보로 힙에 **객체를 만들고 주소를 돌려줌** (내 코드가, 할 때마다)
+
+JVM 이 대신 객체를 만들어 주지는 않습니다. `new` 를 안 하면 아무것도 생기지 않고 변수는 `null` 입니다.
+
+### `new` 는 «감싸기»가 아니라 «만들고 주소 주기»
+```text
+MemoryPatientRepository repository = new MemoryPatientRepository();
+       스택: 주소를 받는 자리      ←    힙: 실물을 만들고 주소를 돌려줌
+```
+- 변수 선언은 **화살표를 놓을 자리**만 만들고, `new` 가 **화살표가 가리킬 실물**을 만듭니다.
+- 객체가 힙에 생기는 이유(메서드가 끝나도 살아야 하고, 여럿이 공유해야 함)는 → `java/jvm/MemoryArea.md`
+- «감싼다»는 표현은 `Integer` 같은 래퍼 클래스에 씁니다 → `java/type/PrimitiveAndWrapper.md`
+
+### `new` 없이 필드만 선언하면
+
+| 선언 | 언제 알게 되나 | 결과 |
+|---|---|---|
+| `private final MemoryPatientRepository repository;` | 코드를 쓰는 순간 | 컴파일 에러 `might not have been initialized` |
+| `private MemoryPatientRepository repository;` | 실행해서 호출하는 순간 | `null` → `NullPointerException` |
+
+`final` 을 붙이면 같은 실수를 더 빨리 발견합니다. → `java/keyword/Final.md`
+
+### 실행 확인 (NewDemo)
+```text
+2) 변수만 선언하고 new 안 함 → empty = null (아무것도 안 생김)
+3) 첫 번째 new
+   ★ [클래스 로딩] … 딱 한 번만
+   ● [new] 기록부 객체 #1 생성 @65466a6a / names @4ddced80
+4) 두 번째 new — ★ 없음
+   ● [new] 기록부 객체 #2 생성 @1c93084c / names @6ef888f6
+5) reception.count() = 1, clinic.count() = 0   ← 다른 객체
+6) shared == reception → true, shared.count() = 1   ← 같은 객체를 가리키면 공유
+7) empty.save(...) → NullPointerException
+```
+
 ## 4. 핵심 구성요소/옵션
 
 | 객체를 얻는 방법 | 설명 |
@@ -109,3 +146,4 @@ public class MemberService {
 
 ## 12. 변경 이력
 - 2026-11-05 / 최초 작성 / Study #37
+- 2026-11-09 / 클래스 로딩과의 차이, 주소 반환, new 없이 선언 시 결과, 실행 확인 추가 / Study #37
