@@ -9,11 +9,10 @@ package com.mycom.springsandbox.study.core.why.tight;
 public class ReceptionService {
     // TODO «종이 기록부가 필요하다» + «직접 만든다» → 필드 + new
     //      (A단계라서 타입은 일부러 인터페이스가 아니라 구현 클래스로)
-    private MemoryPatientRepository repository;
+    private final MemoryPatientRepository repository = new MemoryPatientRepository();
 
     // TODO «환자를 등록한다» → 메서드. 받은 이름을 기록부에 저장
-
-    public int getRepository() {
-        return repository.count();
+    public void register(String name){
+        repository.save(name);
     }
 }

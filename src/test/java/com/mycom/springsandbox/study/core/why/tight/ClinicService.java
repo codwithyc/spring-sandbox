@@ -8,6 +8,10 @@ package com.mycom.springsandbox.study.core.why.tight;
  */
 public class ClinicService {
     // TODO 접수처와 똑같이 → 필드 + new
+    private final MemoryPatientRepository repository = new MemoryPatientRepository();
 
     // TODO «등록된 환자 수를 알려 준다» → 숫자를 돌려주는 메서드
+    public int patientCount(){
+        return repository.count();
+    }
 }
