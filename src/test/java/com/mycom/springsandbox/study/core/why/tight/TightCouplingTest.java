@@ -1,5 +1,10 @@
 package com.mycom.springsandbox.study.core.why.tight;
 
+
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
 /**
  * ⑤ A단계 질문을 테스트로
  *
@@ -11,7 +16,17 @@ package com.mycom.springsandbox.study.core.why.tight;
 class TightCouplingTest {
     // TODO «질문» → @Test 메서드 + @DisplayName 에 질문 문장
 
-    //   given : 접수처와 진료실을 만든다
-    //   when  : 접수처에서 "kim" 을 등록한다
-    //   then  : 진료실의 환자 수가 1 일 것이라고 예상한다 → assertThat(...).isEqualTo(1)
+    @Test
+    @DisplayName("접수처와 진료실이 각자 기록부를 new 하면, 접수처에서 등록한 환자를 진료실에서도 볼 수 있을까")
+    void separateRepositories(){
+        //   given : 접수처와 진료실을 만든다
+        ReceptionService reception = new ReceptionService();
+        ClinicService clinicService = new ClinicService();
+
+        //   when  : 접수처에서 "kim" 을 등록한다
+        reception.register("kim");
+
+        //   then  : 진료실의 환자 수가 1 일 것이라고 예상한다 → assertThat(...).isEqualTo(1)
+        Assertions.assertThat(clinicService .patientCount()).isEqualTo(1);
+    }
 }
