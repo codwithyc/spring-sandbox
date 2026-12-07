@@ -14,8 +14,15 @@ import com.mycom.springsandbox.study.core.why.tight.PatientRepository;
 public class ReceptionService {
     // TODO «기록부가 필요하다» → 필드. 타입은 이번엔 구현 클래스가 아니라 인터페이스(PatientRepository)
     //      new 는 쓰지 않는다
+    private final PatientRepository patientRepository;
 
     // TODO «바깥에서 받는다» → 생성자. 받은 기록부를 필드에 넣는다
+    public ReceptionService(PatientRepository patientRepository) {
+        this.patientRepository = patientRepository;
+    }
 
     // TODO «환자를 등록한다» → A단계와 같은 메서드
+    public void register(String name){
+        patientRepository.save(name);
+    }
 }
