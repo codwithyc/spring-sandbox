@@ -17,7 +17,7 @@ class TightCouplingTest {
     // TODO «질문» → @Test 메서드 + @DisplayName 에 질문 문장
 
     @Test
-    @DisplayName("접수처와 진료실이 각자 기록부를 new 하면, 접수처에서 등록한 환자를 진료실에서도 볼 수 있을까")
+    @DisplayName("접수처와 진료실이 각자 기록부를 new 하면, 접수처에서 등록한 환자가 진료실에서는 보이지 않는다")
     void separateRepositories(){
         //   given : 접수처와 진료실을 만든다
         ReceptionService reception = new ReceptionService();
@@ -26,10 +26,11 @@ class TightCouplingTest {
         //   when  : 접수처에서 "kim" 을 등록한다
         reception.register("kim");
 
-        //   then  : 진료실의 환자 수가 1 일 것이라고 예상한다 → assertThat(...).isEqualTo(1)
+        //   then  : 처음 예상은 1 이었지만 실제는 0 (11-10 실행: expected: 1 but was: 0)
+        //           → 기록부가 두 개라 kim 은 접수처 기록부에만 있다는 «증거» 로 남긴다
         Assertions.assertThat(clinicService .patientCount())
                 .as("접수처와 진료실이 각자 new 해서 기록부가 두 개 — kim 은 접수처 기록부에만 있다")
-                .isEqualTo(1);
+                .isZero();
     }
 
     /*
