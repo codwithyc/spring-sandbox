@@ -1,6 +1,6 @@
 package com.mycom.springsandbox.study.core.why.manual;
 
-import com.mycom.springsandbox.study.core.why.tight.MemoryPatientRepository;
+import com.mycom.springsandbox.study.core.why.tight.JdbcPatientRepository;
 import com.mycom.springsandbox.study.core.why.tight.PatientRepository;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -21,7 +21,7 @@ class ManualDiTest {
     @DisplayName("기록부를 한 번만 만들어 접수처와 진료실에 같이 넘기면, 접수처에서 등록한 환자를 진료실에서도 볼 수 있을까")
     void sharedRepository() {
         // given — 기록부는 여기서 «한 번» new, 그 주소를 두 서비스에 넘긴다
-        PatientRepository repository = new MemoryPatientRepository();
+        PatientRepository repository = new JdbcPatientRepository();
         ReceptionService reception = new ReceptionService(repository);
         ClinicService clinicService = new ClinicService(repository);
         System.out.println("넘긴 기록부 = " + repository);
