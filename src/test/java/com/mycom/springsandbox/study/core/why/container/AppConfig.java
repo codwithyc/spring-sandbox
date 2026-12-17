@@ -2,7 +2,7 @@ package com.mycom.springsandbox.study.core.why.container;
 
 import com.mycom.springsandbox.study.core.why.manual.ClinicService;
 import com.mycom.springsandbox.study.core.why.manual.ReceptionService;
-import com.mycom.springsandbox.study.core.why.tight.MemoryPatientRepository;
+import com.mycom.springsandbox.study.core.why.tight.JdbcPatientRepository;
 import com.mycom.springsandbox.study.core.why.tight.PatientRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,7 +24,7 @@ public class AppConfig {
     // TODO «기록부를 하나 만든다» → @Bean 메서드. 반환 타입은 PatientRepository, 안에서 new MemoryPatientRepository()
     @Bean
     public PatientRepository patientRepository(){
-        return new MemoryPatientRepository();
+        return new JdbcPatientRepository();
     }
 
     // TODO «접수처를 만들면서 기록부를 넘긴다» → @Bean 메서드. 반환 타입은 ReceptionService
